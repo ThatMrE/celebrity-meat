@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LONG PIG — A Modest Proposal for Halloween 🎃</title>
+<meta name="description" content="They said it couldn't be done. We grew the famous in a jar. One haunted night at the Fab Mab. Soylent Green was people — this is pork." />
+<meta property="og:title" content="WE GREW A CELEBRITY IN A JAR 🎃 — LONG PIG" />
+<meta property="og:description" content="A Modest Proposal for Halloween. The famous, on the menu. The Fab Mab. One night only." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Luckiest+Guy&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --midnight:#0c0716;
+    --crypt:#150a24;
+    --blood:#c2001f;
+    --blood-br:#ff1f3d;
+    --pumpkin:#ff7a1a;
+    --witch:#8aff00;
+    --candle:#ffb627;
+    --bone:#efe7d6;
+    --ink:#070310;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(70% 50% at 50% 0%, rgba(255,182,39,.10), transparent 60%),
+      radial-gradient(90% 60% at 50% 42%, rgba(138,255,0,.10), transparent 60%),
+      radial-gradient(80% 70% at 100% 100%, rgba(194,0,31,.14), transparent 55%),
+      linear-gradient(180deg,var(--midnight),#080411);
+    background-attachment:fixed;
+    color:var(--bone);font-family:"Space Mono",monospace;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  /* fog at the bottom + blood-tape frame */
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:160px;z-index:8000;pointer-events:none;
+    background:linear-gradient(0deg, rgba(138,255,0,.10), transparent);}
+  body::before{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;border:12px solid transparent;
+    border-image:repeating-linear-gradient(45deg,var(--blood) 0 16px,var(--ink) 16px 34px) 12;}
+  .spooky{font-family:"Creepster",cursive;letter-spacing:.04em}
+  .pop{font-family:"Luckiest Guy",Impact,sans-serif;text-transform:uppercase;line-height:.92;
+    -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* cobwebs */
+  .web{position:absolute;top:0;width:140px;height:140px;opacity:.25;z-index:3;pointer-events:none;stroke:var(--bone);fill:none;stroke-width:1.3}
+  .web.l{left:0}.web.r{right:0;transform:scaleX(-1)}
+
+  .ticker{background:var(--blood);color:var(--bone);border-bottom:3px solid var(--ink);
+    font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;padding:9px 0;text-align:center}
+  .ticker b{color:var(--candle)}
+
+  /* HERO */
+  .hero{position:relative;padding:56px 0 36px;text-align:center}
+  .kicker{display:inline-block;font-family:"Creepster",cursive;color:var(--witch);font-size:clamp(20px,4vw,30px);letter-spacing:.05em;text-shadow:0 0 18px rgba(138,255,0,.45)}
+  .hero h1{font-size:clamp(44px,10.5vw,116px);color:var(--candle);margin:8px auto 0;max-width:15ch}
+  .hero h1 .b{color:var(--witch)}
+  .drip{display:block;margin:0 auto;width:min(560px,86vw);height:26px}
+  .hero h2{font-family:"Creepster",cursive;font-size:clamp(24px,5.4vw,52px);color:var(--blood-br);text-shadow:0 0 16px rgba(255,31,61,.4);margin-top:6px}
+  .hero .when{margin-top:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:var(--bone)}
+
+  .stage{position:relative;margin:28px auto 6px;width:min(330px,80vw)}
+  .bubble{position:absolute;z-index:5;background:var(--bone);color:var(--ink);border:4px solid var(--ink);
+    font-family:"Luckiest Guy",Impact,sans-serif;text-transform:uppercase;padding:10px 14px;font-size:16px;border-radius:18px;box-shadow:5px 5px 0 var(--ink);line-height:1}
+  .bubble.b1{top:-18px;left:-30px;transform:rotate(-7deg);color:var(--blood)}
+  .bubble.b2{bottom:20px;right:-26px;transform:rotate(6deg);color:var(--witch);background:var(--ink);border-color:var(--witch)}
+  .jar{position:relative;border:5px solid var(--ink);border-radius:26px 26px 22px 22px;height:300px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(138,255,0,.28),rgba(110,210,0,.52));
+    box-shadow:0 0 60px rgba(138,255,0,.45),inset 0 0 40px rgba(0,0,0,.4)}
+  .jar .lid{position:absolute;top:-2px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--candle);
+    font-family:"Luckiest Guy",Impact,sans-serif;font-size:15px;letter-spacing:.04em;padding:6px 16px;border:4px solid var(--ink);border-top:none;border-radius:0 0 12px 12px;white-space:nowrap}
+  .meat i{position:absolute;left:13%;right:13%;height:12px;background:linear-gradient(90deg,#ff9aa6,#d84d5e);border-radius:10px;box-shadow:0 0 8px rgba(255,40,70,.6)}
+  .meat i:nth-child(1){top:30%;transform:rotate(-4deg)}
+  .meat i:nth-child(2){top:42%;transform:rotate(3deg)}
+  .meat i:nth-child(3){top:54%;transform:rotate(-2deg)}
+  .meat i:nth-child(4){top:66%;transform:rotate(5deg)}
+  .meat i:nth-child(5){top:78%;transform:rotate(-3deg)}
+  .lab{position:absolute;background:var(--bone);color:var(--ink);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border:2px solid var(--ink);transform:rotate(-4deg)}
+  .lab.a{top:24%;left:7%}.lab.b{top:46%;right:7%}
+  .base{height:34px;background:repeating-linear-gradient(45deg,var(--candle) 0 14px,var(--ink) 14px 28px);
+    border:5px solid var(--ink);border-top:none;border-radius:0 0 14px 14px;margin-top:-4px}
+
+  .cta{display:inline-block;margin-top:10px;background:var(--blood);color:var(--bone);font-family:"Luckiest Guy",Impact,sans-serif;
+    font-size:clamp(18px,4vw,26px);text-transform:uppercase;letter-spacing:.03em;padding:16px 30px;border:4px solid var(--ink);
+    border-radius:16px;box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
+  .cta:hover,.cta:focus-visible{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink);background:var(--pumpkin);color:var(--ink);outline:none}
+  .flash{display:inline-block;margin-top:24px;background:var(--candle);color:var(--ink);transform:rotate(-2deg);
+    font-family:"Luckiest Guy",Impact,sans-serif;font-size:clamp(15px,3.4vw,22px);text-transform:uppercase;padding:10px 18px;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+
+  .blk{padding:64px 0;position:relative}
+  .head{font-family:"Creepster",cursive;font-size:clamp(34px,8vw,76px);text-align:center;color:var(--pumpkin);text-shadow:0 0 18px rgba(255,122,26,.35);margin-bottom:10px}
+  .dek{text-align:center;max-width:62ch;margin:0 auto;font-size:15px;color:var(--bone)}
+  .dek b{color:var(--candle)} .dek i{color:var(--witch);font-style:italic}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+  .card{background:var(--crypt);border:4px solid var(--ink);border-radius:16px;padding:22px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+  .card .no{position:absolute;top:-15px;left:16px;background:var(--witch);color:var(--ink);font-family:"Luckiest Guy",Impact,sans-serif;padding:4px 10px;border:3px solid var(--ink);border-radius:8px}
+  .card h4{font-family:"Luckiest Guy",Impact,sans-serif;color:var(--candle);font-size:25px;text-transform:uppercase;margin:8px 0 6px}
+  .card .why{color:var(--blood-br);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .card .desc{font-size:13px}
+
+  .twist{text-align:center;background:rgba(138,255,0,.04)}
+  .twist .big{font-family:"Creepster",cursive;font-size:clamp(30px,7.5vw,66px);color:var(--witch);max-width:18ch;margin:0 auto 16px;text-shadow:0 0 22px rgba(138,255,0,.4)}
+  .twist p{max-width:60ch;margin:0 auto;font-size:15px}
+  .twist p+p{margin-top:14px}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .fact{background:var(--crypt);border:4px solid var(--ink);border-radius:14px;padding:18px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+  .fact .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--witch);font-weight:700}
+  .fact .v{font-family:"Luckiest Guy",Impact,sans-serif;font-size:18px;margin-top:6px;text-transform:uppercase}
+
+  footer{padding:78px 0 60px;text-align:center;position:relative}
+  footer .fin{font-family:"Luckiest Guy",Impact,sans-serif;font-size:clamp(38px,9.5vw,98px);color:var(--blood-br);text-transform:uppercase;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink);line-height:.95}
+  footer .fin .y{color:var(--candle)}
+  .disc{margin:30px auto 0;max-width:64ch;font-size:12px;color:rgba(239,231,214,.6);line-height:1.6}
+  .sig{margin-top:16px;font-family:"Creepster",cursive;font-size:18px;letter-spacing:.04em;color:rgba(239,231,214,.55)}
+
+  @media (max-width:720px){.cards{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.web{width:96px;height:96px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg class="web l" viewBox="0 0 100 100"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
+<svg class="web r" viewBox="0 0 100 100"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
+
+<div class="ticker">🦇 ONE HAUNTED NIGHT · HALLOWEEN · THE FAB MAB · <b>THE FAMOUS ARE ON THE MENU</b> · 🎃 RSVP BEFORE THE CANDLES GUTTER 🕯</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker spooky">⚰ The Program summons its donors ⚰</span>
+    <h1 class="pop">We Grew a Celebrity in a <span class="b">Jar</span></h1>
+    <svg class="drip" viewBox="0 0 560 26" preserveAspectRatio="none"><path d="M0,0 H560 V6 Q540,22 520,8 Q505,30 490,9 Q470,24 452,7 Q430,32 410,8 Q392,22 374,7 Q352,30 332,8 Q312,24 292,7 Q270,32 250,8 Q232,22 214,7 Q192,30 172,8 Q152,24 132,7 Q110,32 90,8 Q72,22 54,7 Q32,28 12,8 Q4,16 0,8 Z" fill="#c2001f"/></svg>
+    <h2 class="spooky">A Modest Proposal — for Halloween</h2>
+    <p class="when">🎃 Halloween Night · Mabuhay Gardens (the Fab Mab) · North Beach, SF</p>
+
+    <div class="stage">
+      <span class="bubble b1">…IS THAT THE STARLET?!</span>
+      <span class="bubble b2">IT'S ALIVE 🥩</span>
+      <div class="jar">
+        <span class="lid">☢ DEATH-RAY ☣</span>
+        <span class="lab a">Celebrity Medium</span>
+        <span class="lab b">Specimen 01</span>
+        <div class="meat"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="base"></div>
+    </div>
+
+    <div><a class="cta" href="#rsvp">🕯 Claim your specimen tag</a></div>
+    <div><span class="flash">↓ Soylent Green was people. THIS is pork. ↓</span></div>
+  </div>
+</header>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="head">A Modest Proposal</h2>
+    <p class="dek">In <b>1729</b>, Jonathan Swift advised the rich to eat the children of the poor — <i>"dressed hot from the knife, as we do roasting pigs."</i> It was satire: a savage joke about who really devours whom. Three centuries later, we set his table. A clinical-carnival host — the <b>Tissue Curator</b> — serves four cuts of fame across one long communal slab, then drops the mask. The title is the thesis: <b>long pig</b> is the old word for human flesh… and here it is, gloriously, pig.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="head">The Specimens</h2>
+    <p class="dek">Four cuts of fame. Read them like a ransom note. Eat them like a fan.</p>
+    <div class="cards">
+      <article class="card"><span class="no">01</span><h4>The Starlet</h4><p class="why">Eat the Young</p><p class="desc">Sweet on the tongue, the public underneath. Seared meatball, honey-smoked fat, charred stone fruit.</p></article>
+      <article class="card"><span class="no">02</span><h4>The Mogul</h4><p class="why">Eat the Rich</p><p class="desc">Cured, aged, insufferable, premium. Salami, fermented mustard, gold leaf — he'd insist on it.</p></article>
+      <article class="card"><span class="no">03</span><h4>The Icon</h4><p class="why">Too Fast, Too Loud</p><p class="desc">Burnt at the edges from being on too long. Charred lardo, burnt brioche, a scrape of ash.</p></article>
+      <article class="card"><span class="no">04</span><h4>Afterlife</h4><p class="why">What's Left</p><p class="desc">The only honest course. Fat-washed caramel custard, sea salt, sour cherry, a whisper of smoke.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="blk twist">
+  <div class="wrap">
+    <h2 class="head" style="color:var(--witch)">The Turn 🩸</h2>
+    <p class="big spooky">There was never any human in it.</p>
+    <p>In 1973, Charlton Heston screamed the most famous warning in horror — <b>"Soylent Green is people!"</b> We're here to scream the opposite. Every course tonight is Mission Barns <b>cultivated pork</b> — real meat grown from cells. No animal raised. None killed. Nothing bled for it.</p>
+    <p>You came for cannibals and ate the most <i>ethical</i> meat in San Francisco — because the horror story tasted better than the good news. That's the real fright: the kind thing was wearing the monster's mask the whole time. <i>That's</i> the trick celebrity runs on you. That's the trick meat runs on you. We just put both on a fork.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="head">Eat the Rich</h2>
+    <p class="dek">"When the people shall have nothing more to eat, they will eat the rich" — pinned on Rousseau, though he never wrote it. The line haunted the French Revolution and it haunts <i>Parasite</i>, <i>The Menu</i>, every dinner where privilege becomes the monster. The <b>Fab Mab</b> screamed it from this very stage in the '70s — Dead Kennedys, the Avengers, Crime, Flipper, under ringmaster Dirk Dirksen, who called the crowd animals to their faces. On Halloween, we make it dinner.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2 class="head">The Details</h2>
+    <div class="facts">
+      <div class="fact"><div class="k">Where</div><div class="v">The Fab Mab</div></div>
+      <div class="fact"><div class="k">When</div><div class="v">Halloween Night</div></div>
+      <div class="fact"><div class="k">Seats</div><div class="v">60–100</div></div>
+      <div class="fact"><div class="k">The Food</div><div class="v">Cultivated Pork</div></div>
+      <div class="fact"><div class="k">Runtime</div><div class="v">~90 min + DJ</div></div>
+      <div class="fact"><div class="k">Dress</div><div class="v">Come Hungry</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="rsvp">
+  <div class="wrap">
+    <h2 class="fin">Eat the rich.<br><span class="y">Be full of yourself.</span></h2>
+    <div style="margin-top:28px"><a class="cta" href="mailto:elliot@biopunklab.com?subject=LONG%20PIG%20—%20Donor%20Application&body=I%20wish%20to%20be%20consumed.%20Reserve%20my%20specimen%20tag.">🕯 Apply to be consumed</a></div>
+    <p class="disc">LONG PIG is a work of performance art in the lineage of Swift's "A Modest Proposal" and Soylent Green. Every course served is Mission Barns cell-cultivated pork — real meat grown from cells, honestly labeled, no animal raised or killed. No human cells are grown, served, or involved; the "celebrities" are invented characters. The horror is rented. The ethics are real.</p>
+    <p class="sig spooky">The Program · haunting the Fab Mab · eating the famous since 1976</p>
+  </div>
+</footer>
+
+<script>
+  const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm && 'IntersectionObserver' in window){
+    const els=document.querySelectorAll('.card,.fact,.twist .big,.head,.dek');
+    els.forEach(e=>{e.style.opacity=0;e.style.transform='translateY(16px)';e.style.transition='opacity .55s ease, transform .55s ease';});
+    const io=new IntersectionObserver((en)=>{en.forEach(x=>{if(x.isIntersecting){x.target.style.opacity=1;x.target.style.transform='none';io.unobserve(x.target);}});},{threshold:.14});
+    els.forEach(e=>io.observe(e));
+  }
+</script>
+</body>
+</html>

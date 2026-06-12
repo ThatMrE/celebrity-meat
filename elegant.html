@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LONG PIG — A Celebrity Meat Tasting</title>
+<meta name="description" content="A performance-art celebrity meat tasting at Mabuhay Gardens, the Fab Mab. Halloween night. The horror is rented. The ethics are real." />
+<meta property="og:title" content="LONG PIG — A Celebrity Meat Tasting" />
+<meta property="og:description" content="You came for cannibalism. You'll eat the future of meat. Halloween · the Fab Mab." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --void:#080a08;
+    --void-2:#0d100d;
+    --bone:#ece7da;
+    --bone-dim:#8d9285;
+    --acid:#b6ff3a;
+    --ember:#ff6a1a;
+    --tissue:#e9a6a6;
+    --line:rgba(236,231,218,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:"Space Mono",ui-monospace,monospace;
+    font-size:16px;line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* CRT scanline + grain overlay = signature atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,0.22) 2px 3px);
+    mix-blend-mode:multiply;opacity:.5;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% -10%,rgba(182,255,58,0.06),transparent 60%),
+               radial-gradient(100% 80% at 80% 110%,rgba(255,106,26,0.05),transparent 55%);
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--acid);
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--acid);display:inline-block}
+  .display{font-family:"Syne",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.02em}
+
+  /* HERO */
+  header.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 56px}
+  .hero .wrap{position:relative;z-index:2}
+  .hero h1{font-size:clamp(72px,20vw,260px);color:var(--bone);text-transform:uppercase;margin:18px 0 6px}
+  .hero h1 .pig{color:var(--ember);text-shadow:0 0 38px rgba(255,106,26,.35)}
+  .hero .sub{font-family:"Space Mono",monospace;font-size:clamp(14px,2.4vw,20px);letter-spacing:.06em;color:var(--bone)}
+  .hero .meta{margin-top:26px;color:var(--bone-dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .hero .meta b{color:var(--bone)}
+  .pulse{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .cta{
+    display:inline-block;border:1px solid var(--acid);color:var(--acid);
+    padding:15px 26px;text-decoration:none;letter-spacing:.16em;text-transform:uppercase;font-size:13px;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .cta:hover,.cta:focus-visible{background:var(--acid);color:var(--void);box-shadow:0 0 30px rgba(182,255,58,.35);outline:none}
+  .cta.ember{border-color:var(--ember);color:var(--ember)}
+  .cta.ember:hover,.cta.ember:focus-visible{background:var(--ember);color:var(--void);box-shadow:0 0 30px rgba(255,106,26,.35)}
+  .status{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-dim)}
+  .blink{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ember);margin-right:9px;vertical-align:middle;animation:blink 1.6s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+
+  /* SECTIONS */
+  section{padding:96px 0;border-top:1px solid var(--line);position:relative}
+  .lede{font-family:"Syne",sans-serif;font-weight:700;font-size:clamp(24px,4.4vw,46px);line-height:1.12;letter-spacing:-.01em;max-width:20ch}
+  .lede em{font-style:italic;color:var(--acid)}
+  .body-col{max-width:62ch;margin-top:26px;color:var(--bone)}
+  .body-col p+p{margin-top:16px}
+  .sec-label{position:absolute;top:96px;right:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim)}
+
+  /* SPECIMENS */
+  .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+  .spec{border:1px solid var(--line);padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);position:relative}
+  .spec .tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ember)}
+  .spec h3{font-family:"Syne",sans-serif;font-weight:800;font-size:28px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:-.01em}
+  .spec .note{color:var(--bone-dim);font-style:italic;font-size:14px;margin-bottom:14px}
+  .spec .dish{font-size:14px;color:var(--bone)}
+  .spec::after{content:attr(data-no);position:absolute;top:18px;right:22px;font-size:12px;color:var(--bone-dim);letter-spacing:.2em}
+
+  /* TWIST */
+  .twist{background:var(--void-2)}
+  .twist .lede em{color:var(--ember)}
+
+  /* DETAILS */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:44px;border:1px solid var(--line)}
+  .grid div{padding:20px 22px;border-bottom:1px solid var(--line)}
+  .grid div:nth-child(odd){border-right:1px solid var(--line)}
+  .grid .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim)}
+  .grid .v{font-family:"Syne",sans-serif;font-weight:700;font-size:19px;margin-top:6px}
+
+  /* FOOTER / RSVP */
+  footer{padding:110px 0 60px;border-top:1px solid var(--line);text-align:center}
+  footer h2{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(40px,9vw,96px);text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
+  footer h2 .acid{color:var(--acid)}
+  footer .disc{margin-top:40px;color:var(--bone-dim);font-size:12px;letter-spacing:.08em;max-width:60ch;margin-left:auto;margin-right:auto}
+  footer .sig{margin-top:30px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim)}
+
+  @media (max-width:720px){
+    .specs{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .grid div:nth-child(odd){border-right:none}
+    .sec-label{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">The Program · now accepting donors</span>
+    <h1 class="display">Long&nbsp;<span class="pig">Pig</span></h1>
+    <p class="sub">A Celebrity Meat Tasting — performance art, one night only.</p>
+    <p class="meta">Mabuhay Gardens · <b>the Fab Mab</b> · Halloween Night · North Beach, SF</p>
+    <div class="pulse">
+      <a class="cta ember" href="#rsvp">Apply to be consumed</a>
+      <span class="status"><span class="blink"></span>Specimen intake open</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <span class="sec-label">01 — The Tasting</span>
+  <div class="wrap">
+    <p class="lede">We've been eating the famous for years. Tonight we <em>close the loop.</em></p>
+    <div class="body-col">
+      <p>A black-tie tasting salon promises to feed you the famous. A clinical-carnival host — the Tissue Curator — serves four specimens of fame across one long communal table, then drops the mask. Part dinner theatre, part punk provocation, part argument about how we consume celebrities, animals, and stories.</p>
+      <p>The title is the thesis: <b>long pig</b> is the old cannibal word for human flesh. And here it is — literally — pig.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label">02 — The Specimens</span>
+  <div class="wrap">
+    <p class="lede">Four cuts of fame. Read the menu like a ransom note.</p>
+    <div class="specs">
+      <article class="spec" data-no="01"><span class="tag">Specimen 01 — Eat the Young</span><h3>The Starlet</h3><p class="note">Sweet on top. The public underneath.</p><p class="dish">Seared meatball, honey-smoked fat emulsion, charred stone fruit, bitter frisée.</p></article>
+      <article class="spec" data-no="02"><span class="tag">Specimen 02 — Eat the Rich</span><h3>The Mogul</h3><p class="note">Cured, aged, insufferable, premium.</p><p class="dish">Aged-style salami, fermented mustard, black bread, gold leaf — because he'd insist.</p></article>
+      <article class="spec" data-no="03"><span class="tag">Specimen 03 — Too Fast, Too Loud</span><h3>The Icon</h3><p class="note">Burnt at the edges from being on too long.</p><p class="dish">Charred lardo "bacon," burnt-brioche toast, smoked maple, a scrape of ash.</p></article>
+      <article class="spec" data-no="04"><span class="tag">Coda — What's Left</span><h3>Afterlife</h3><p class="note">The only honest course of the night.</p><p class="dish">Fat-washed caramel custard, fat brittle, sea salt, sour cherry.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="twist">
+  <span class="sec-label">03 — The Turn</span>
+  <div class="wrap">
+    <p class="lede">There was never any human in it. It was <em>cultivated pork.</em></p>
+    <div class="body-col">
+      <p>Mid-meal, the Curator confesses. Every course is real meat grown from cells — no animal raised, none killed, nothing bled for it. You walked in for a horror show and ate the most ethical meat ever served in this city, and you didn't notice, because the <i>story</i> tasted better than the truth.</p>
+      <p>That's the trick celebrity runs on you. That's the trick meat runs on you. We just put both on a fork.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label">04 — The Room</span>
+  <div class="wrap">
+    <p class="lede">Staged where punk learned to <em>bite.</em></p>
+    <div class="body-col">
+      <p>The Fab Mab was ground zero for San Francisco punk — the stage that launched Dead Kennedys, the Avengers, Crime, the Nuns, and Flipper under ringmaster Dirk Dirksen, who turned every show into a laboratory for rebellion and called the crowd animals to their faces.</p>
+      <p>"Eat the rich" was screamed here in the seventies. We point it at slaughter instead of class. The Curator's voice is built on Dirksen's confrontational DNA.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-label">05 — Details</span>
+  <div class="wrap">
+    <p class="lede">One night. Sixty seats. You're on the menu or you're not in the room.</p>
+    <div class="grid">
+      <div><div class="k">Venue</div><div class="v">Mabuhay Gardens · the Fab Mab</div></div>
+      <div><div class="k">Date</div><div class="v">Halloween Night</div></div>
+      <div><div class="k">Format</div><div class="v">Immersive tasting + DJ coda</div></div>
+      <div><div class="k">Capacity</div><div class="v">60–100 guests</div></div>
+      <div><div class="k">The Food</div><div class="v">Mission Barns cultivated pork</div></div>
+      <div><div class="k">Runtime</div><div class="v">~90 min + afterparty</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="rsvp">
+  <div class="wrap">
+    <h2>Eat the rich.<br><span class="acid">Be full of yourself.</span></h2>
+    <div class="pulse" style="justify-content:center;margin-top:38px">
+      <a class="cta" href="mailto:elliot@biopunklab.com?subject=LONG%20PIG%20—%20Donor%20Application&body=I%20wish%20to%20be%20consumed.%20Reserve%20my%20specimen%20tag.">Apply to be consumed</a>
+    </div>
+    <p class="disc">LONG PIG is a work of performance art. Every course served is Mission Barns cell-cultivated pork — real meat grown from cells, honestly labeled, with no animal raised or killed. No human cells are grown, served, or involved; the "celebrity" is fiction. The horror is rented. The ethics are real.</p>
+    <p class="sig">The Program · in residence at the Fab Mab · eating the famous since 1976</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal: restrained, respects reduced-motion
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm && 'IntersectionObserver' in window){
+    const els=document.querySelectorAll('.lede,.spec,.grid,.body-col');
+    els.forEach(e=>{e.style.opacity=0;e.style.transform='translateY(14px)';e.style.transition='opacity .6s ease, transform .6s ease';});
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{if(en.isIntersecting){en.target.style.opacity=1;en.target.style.transform='none';io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(e=>io.observe(e));
+  }
+</script>
+</body>
+</html>
