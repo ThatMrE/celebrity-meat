@@ -1,0 +1,12 @@
+# Dependencies and local build output
+node_modules/
+dist/
+build/
+.netlify/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Deploy archives. The site source is the publish directory.
+*.zip

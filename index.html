@@ -7,6 +7,17 @@
 <meta name="description" content="They said it couldn't be done. We grew the famous in a jar. One haunted night at the Fab Mab. Soylent Green was people — this is pork." />
 <meta property="og:title" content="WE GREW A CELEBRITY IN A JAR 🎃 — LONG PIG" />
 <meta property="og:description" content="A Modest Proposal for Halloween. The famous, on the menu. The Fab Mab. One night only." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://celebrity-meat.netlify.app/" />
+<meta property="og:image" content="https://celebrity-meat.netlify.app/thumbnails/thumb-soylent-16x9.svg" />
+<meta property="og:image:alt" content="Soylent Green was people. This is pork. A Halloween jar of cultivated celebrity meat." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="WE GREW A CELEBRITY IN A JAR 🎃 — LONG PIG" />
+<meta name="twitter:description" content="A Modest Proposal for Halloween. The famous, on the menu. The Fab Mab. One night only." />
+<meta name="twitter:image" content="https://celebrity-meat.netlify.app/thumbnails/thumb-soylent-16x9.svg" />
+<meta name="twitter:image:alt" content="Soylent Green was people. This is pork. A Halloween jar of cultivated celebrity meat." />
+<link rel="canonical" href="https://celebrity-meat.netlify.app/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Luckiest+Guy&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -50,7 +61,9 @@
 
   .ticker{background:var(--blood);color:var(--bone);border-bottom:3px solid var(--ink);
     font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;padding:9px 0;text-align:center}
-  .ticker b{color:var(--candle)}
+  .ticker b{color:#ffe09a}
+  .skip{position:absolute;left:16px;top:0;transform:translateY(-140%);z-index:10000;background:var(--candle);color:var(--ink);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;padding:10px 14px;border:3px solid var(--ink);text-decoration:none}
+  .skip:focus{transform:none;outline:3px solid var(--witch);outline-offset:2px}
 
   /* HERO */
   .hero{position:relative;padding:56px 0 36px;text-align:center}
@@ -97,7 +110,7 @@
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
   .card{background:var(--crypt);border:4px solid var(--ink);border-radius:16px;padding:22px;position:relative;box-shadow:6px 6px 0 var(--ink)}
   .card .no{position:absolute;top:-15px;left:16px;background:var(--witch);color:var(--ink);font-family:"Luckiest Guy",Impact,sans-serif;padding:4px 10px;border:3px solid var(--ink);border-radius:8px}
-  .card h4{font-family:"Luckiest Guy",Impact,sans-serif;color:var(--candle);font-size:25px;text-transform:uppercase;margin:8px 0 6px}
+  .card h3{font-family:"Luckiest Guy",Impact,sans-serif;color:var(--candle);font-size:25px;text-transform:uppercase;margin:8px 0 6px}
   .card .why{color:var(--blood-br);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
   .card .desc{font-size:13px}
 
@@ -122,9 +135,10 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 
-<svg class="web l" viewBox="0 0 100 100"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
-<svg class="web r" viewBox="0 0 100 100"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
+<svg class="web l" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
+<svg class="web r" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M0,0 L100,40 M0,0 L70,70 M0,0 L40,100 M0,0 L90,12 M0,0 L12,90"/><path d="M22,9 Q30,22 9,22 M44,18 Q56,40 18,44 M66,27 Q80,60 27,66"/></svg>
 
 <div class="ticker">🦇 ONE HAUNTED NIGHT · HALLOWEEN · THE FAB MAB · <b>THE FAMOUS ARE ON THE MENU</b> · 🎃 RSVP BEFORE THE CANDLES GUTTER 🕯</div>
 
@@ -132,7 +146,7 @@
   <div class="wrap">
     <span class="kicker spooky">⚰ The Program summons its donors ⚰</span>
     <h1 class="pop">We Grew a Celebrity in a <span class="b">Jar</span></h1>
-    <svg class="drip" viewBox="0 0 560 26" preserveAspectRatio="none"><path d="M0,0 H560 V6 Q540,22 520,8 Q505,30 490,9 Q470,24 452,7 Q430,32 410,8 Q392,22 374,7 Q352,30 332,8 Q312,24 292,7 Q270,32 250,8 Q232,22 214,7 Q192,30 172,8 Q152,24 132,7 Q110,32 90,8 Q72,22 54,7 Q32,28 12,8 Q4,16 0,8 Z" fill="#c2001f"/></svg>
+    <svg class="drip" viewBox="0 0 560 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,0 H560 V6 Q540,22 520,8 Q505,30 490,9 Q470,24 452,7 Q430,32 410,8 Q392,22 374,7 Q352,30 332,8 Q312,24 292,7 Q270,32 250,8 Q232,22 214,7 Q192,30 172,8 Q152,24 132,7 Q110,32 90,8 Q72,22 54,7 Q32,28 12,8 Q4,16 0,8 Z" fill="#c2001f"/></svg>
     <h2 class="spooky">A Modest Proposal — for Halloween</h2>
     <p class="when">🎃 Halloween Night · Mabuhay Gardens (the Fab Mab) · North Beach, SF</p>
 
@@ -143,7 +157,7 @@
         <span class="lid">☢ DEATH-RAY ☣</span>
         <span class="lab a">Celebrity Medium</span>
         <span class="lab b">Specimen 01</span>
-        <div class="meat"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="meat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="base"></div>
     </div>
@@ -153,6 +167,7 @@
   </div>
 </header>
 
+<main id="content">
 <section class="blk">
   <div class="wrap">
     <h2 class="head">A Modest Proposal</h2>
@@ -165,10 +180,10 @@
     <h2 class="head">The Specimens</h2>
     <p class="dek">Four cuts of fame. Read them like a ransom note. Eat them like a fan.</p>
     <div class="cards">
-      <article class="card"><span class="no">01</span><h4>The Starlet</h4><p class="why">Eat the Young</p><p class="desc">Sweet on the tongue, the public underneath. Seared meatball, honey-smoked fat, charred stone fruit.</p></article>
-      <article class="card"><span class="no">02</span><h4>The Mogul</h4><p class="why">Eat the Rich</p><p class="desc">Cured, aged, insufferable, premium. Salami, fermented mustard, gold leaf — he'd insist on it.</p></article>
-      <article class="card"><span class="no">03</span><h4>The Icon</h4><p class="why">Too Fast, Too Loud</p><p class="desc">Burnt at the edges from being on too long. Charred lardo, burnt brioche, a scrape of ash.</p></article>
-      <article class="card"><span class="no">04</span><h4>Afterlife</h4><p class="why">What's Left</p><p class="desc">The only honest course. Fat-washed caramel custard, sea salt, sour cherry, a whisper of smoke.</p></article>
+      <article class="card"><span class="no">01</span><h3>The Starlet</h3><p class="why">Eat the Young</p><p class="desc">Sweet on the tongue, the public underneath. Seared meatball, honey-smoked fat, charred stone fruit.</p></article>
+      <article class="card"><span class="no">02</span><h3>The Mogul</h3><p class="why">Eat the Rich</p><p class="desc">Cured, aged, insufferable, premium. Salami, fermented mustard, gold leaf — he'd insist on it.</p></article>
+      <article class="card"><span class="no">03</span><h3>The Icon</h3><p class="why">Too Fast, Too Loud</p><p class="desc">Burnt at the edges from being on too long. Charred lardo, burnt brioche, a scrape of ash.</p></article>
+      <article class="card"><span class="no">04</span><h3>Afterlife</h3><p class="why">What's Left</p><p class="desc">The only honest course. Fat-washed caramel custard, sea salt, sour cherry, a whisper of smoke.</p></article>
     </div>
   </div>
 </section>
@@ -202,6 +217,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer id="rsvp">
   <div class="wrap">

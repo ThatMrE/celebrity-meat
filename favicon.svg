@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LONG PIG">
+  <rect width="32" height="32" rx="7" fill="#0c0716"/>
+  <rect x="8" y="9.5" width="16" height="15.5" rx="4" fill="#6ed200" stroke="#efe7d6" stroke-width="1.4"/>
+  <rect x="11.5" y="6" width="9" height="4.2" rx="1.2" fill="#070310" stroke="#ffb627" stroke-width="1.2"/>
+  <rect x="11" y="14" width="10" height="1.7" rx="0.8" fill="#ff9aa6"/>
+  <rect x="11" y="17.1" width="10" height="1.7" rx="0.8" fill="#d84d5e"/>
+  <rect x="11" y="20.2" width="10" height="1.7" rx="0.8" fill="#ff9aa6"/>
+</svg>
